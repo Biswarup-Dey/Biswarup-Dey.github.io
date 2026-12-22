@@ -1055,3 +1055,132 @@ ul li:hover .mini-icon,
     padding-right: 10px;
   }
 }
+
+
+/* MOBILE HOTFIX 2: force a true single-column layout.
+   The #home ID selector otherwise wins over the older .home-grid rule. */
+@media screen and (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    width: 100%;
+    overflow-x: clip;
+  }
+  body { padding: 0 !important; }
+  .container {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .container > .card {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 68px 18px 28px !important;
+    border-radius: 0 0 20px 20px !important;
+  }
+  .card > #home,
+  #home.home-grid,
+  #home {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 18px 0 24px !important;
+    margin: 0 !important;
+  }
+  #home > .right {
+    order: 0 !important;
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  #home > .left {
+    order: 1 !important;
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin: 0 !important;
+  }
+  #home .img-wrap {
+    width: min(100%, 280px) !important;
+    max-width: 280px !important;
+    margin: 0 auto !important;
+  }
+  #home .img-wrap img {
+    display: block !important;
+    width: min(68vw, 245px) !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 auto !important;
+  }
+  #home .img-wrap::before {
+    width: 220px !important;
+    height: 220px !important;
+  }
+  #home .info {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    min-width: 0 !important;
+    gap: 9px !important;
+    margin: 12px auto 0 !important;
+  }
+  #home .info p {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    text-align: left !important;
+    font-size: 14px !important;
+    padding: 11px !important;
+  }
+  #home .info a {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+  .card .section {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 24px 14px !important;
+    margin: 0 0 16px !important;
+  }
+  .card .section p,
+  .card .section li {
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+  }
+  .scroll-indicator { display: none !important; }
+  .logo-box { top: 12px !important; left: 14px !important; }
+  #home .status { top: 17px !important; right: 14px !important; }
+}
+
+@media screen and (max-width: 380px) {
+  .container > .card { padding-left: 14px !important; padding-right: 14px !important; }
+  #home .info p { font-size: 12px !important; }
+}
